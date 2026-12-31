@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Split Xero invoices into separate PDFs, named by invoice number</title>
+<title>Split Xero or QuickBooks invoices into separate PDFs</title>
 <meta name="description" content="Turn one combined invoice PDF into one file per invoice, named by invoice number. Free for 10 files at a time. Runs in your browser; nothing is uploaded.">
 <link rel="canonical" href="https://lvntruong.github.io/invoice-pdf-splitter/">
-<meta property="og:title" content="Split Xero invoices into separate PDFs, named by invoice number"><meta property="og:description" content="Turn one combined invoice PDF into one file per invoice, named by invoice number. Free for 10 files at a time. Runs in your browser; nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://lvntruong.github.io/invoice-pdf-splitter/">
+<meta property="og:title" content="Split Xero or QuickBooks invoices into separate PDFs"><meta property="og:description" content="Turn one combined invoice PDF into one file per invoice, named by invoice number. Free for 10 files at a time. Runs in your browser; nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://lvntruong.github.io/invoice-pdf-splitter/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice PDF Splitter","url":"https://lvntruong.github.io/invoice-pdf-splitter/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Turn one combined invoice PDF into one file per invoice, named by invoice number. Free for 10 files at a time. Runs in your browser; nothing is uploaded.","offers":[{"@type":"Offer","name":"Free, 10 files at a time","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Unlimited, one payment","price":"19","priceCurrency":"USD"}]}</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
@@ -16,7 +16,7 @@
 <main>
   <header>
     <h1>Split a combined invoice PDF into separate files</h1>
-    <p>One file per invoice, named by invoice number. Made for combined PDFs printed from Xero. Your PDF stays on this computer.</p>
+    <p>One file per invoice, named by invoice number. For combined PDFs printed from Xero, QuickBooks or similar. Your PDF stays on this computer.</p>
   </header>
   <label id="drop" for="file">
     <input id="file" type="file" accept="application/pdf,.pdf">
@@ -40,7 +40,7 @@
   <article>
     <h2>How it works</h2>
     <ol>
-      <li>In Xero, open sales invoices, pick a status such as Awaiting Payment, select the invoices and choose Print. You get one combined PDF.</li>
+      <li>Print several invoices to one PDF. In Xero, select them in your sales invoices and choose Print. In QuickBooks Online, select them and choose Batch actions, then Print.</li>
       <li>Drop that PDF above. Each invoice becomes one row, and any page it is unsure about is marked.</li>
       <li>Fix a name or join pages if you need to, then download the ZIP. It includes a list of the files.</li>
     </ol>
@@ -54,7 +54,7 @@
     <h3>Are my invoices uploaded?</h3>
     <p>No. The file is read inside this page, and the page is set to block network requests from its code.</p>
     <h3>How does it find each invoice?</h3>
-    <p>It first looks for the page counts that a combined Xero export stores in the file. If they are missing, it reads the invoice number printed on each page. This is a new tool, tested on made-up invoices in several layouts, so please check the list with your own template.</p>
+    <p>It first looks for the page counts that a combined Xero export stores in the file. If they are missing, it reads the invoice number printed on each page. This is a new tool. It has been tested on made-up invoices in several layouts, not yet on files from real Xero or QuickBooks accounts, so please check the list with your own template.</p>
     <h3>My template uses a different label. What now?</h3>
     <p>Type how your numbers start, for example INV-, in the box above. If that fails, email me which label you use.</p>
     <h3>Does it work with scans?</h3>
