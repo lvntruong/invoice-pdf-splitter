@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lvntruong.github.io/invoice-pdf-splitter/sitemap.xml

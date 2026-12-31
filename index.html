@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Split Xero invoices into separate PDFs, named by invoice number</title>
+<meta name="description" content="Turn one combined invoice PDF into one file per invoice, named by invoice number. Free for 10 files at a time. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://lvntruong.github.io/invoice-pdf-splitter/">
+<meta property="og:title" content="Split Xero invoices into separate PDFs, named by invoice number"><meta property="og:description" content="Turn one combined invoice PDF into one file per invoice, named by invoice number. Free for 10 files at a time. Runs in your browser; nothing is uploaded."><meta property="og:type" content="website"><meta property="og:url" content="https://lvntruong.github.io/invoice-pdf-splitter/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice PDF Splitter","url":"https://lvntruong.github.io/invoice-pdf-splitter/","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"Turn one combined invoice PDF into one file per invoice, named by invoice number. Free for 10 files at a time. Runs in your browser; nothing is uploaded.","offers":[{"@type":"Offer","name":"Free, 10 files at a time","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Unlimited, one payment","price":"19","priceCurrency":"USD"}]}</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Split a combined invoice PDF into separate files</h1>
+    <p>One file per invoice, named by invoice number. Made for combined PDFs printed from Xero. Your PDF stays on this computer.</p>
+  </header>
+  <label id="drop" for="file">
+    <input id="file" type="file" accept="application/pdf,.pdf">
+    <strong>Choose your combined PDF</strong><span>or drop it here</span>
+  </label>
+  <div class="opts">
+    <label for="prefix">Invoice number starts with <input id="prefix" placeholder="optional, e.g. INV-" maxlength="20" autocomplete="off" spellcheck="false"></label>
+    <button id="sample" type="button" class="link">Try it with a sample</button>
+  </div>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <div class="bar"><h2 id="summary"></h2><button id="save" type="button" class="main">Download ZIP</button></div>
+    <div id="limit" hidden><p id="limittext"></p><a class="buy" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=truonglevunhat%40gmail.com&amp;item_name=Invoice%20PDF%20Splitter%20licence&amp;amount=19.00&amp;currency_code=USD&amp;no_shipping=1" target="_blank" rel="noopener">Unlock unlimited files, $19 once</a></div>
+    <div class="cols">
+      <div class="scroll"><table>
+        <thead><tr><th>File name</th><th>Pages</th><th>Check</th><th><span class="sr">Actions</span></th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+      <aside><p id="pvname">Select a row to preview it.</p><div id="pv"></div></aside>
+    </div>
+  </section>
+  <article>
+    <h2>How it works</h2>
+    <ol>
+      <li>In Xero, open sales invoices, pick a status such as Awaiting Payment, select the invoices and choose Print. You get one combined PDF.</li>
+      <li>Drop that PDF above. Each invoice becomes one row, and any page it is unsure about is marked.</li>
+      <li>Fix a name or join pages if you need to, then download the ZIP. It includes a list of the files.</li>
+    </ol>
+    <h2 id="price">Price</h2>
+    <p><strong>Free:</strong> check any PDF in full and save up to 10 files at a time.<br><strong>$19 once:</strong> no limit on files, no subscription. Try your own PDF first, so you know it works before you pay.</p>
+    <p><a class="buy" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=truonglevunhat%40gmail.com&amp;item_name=Invoice%20PDF%20Splitter%20licence&amp;amount=19.00&amp;currency_code=USD&amp;no_shipping=1" target="_blank" rel="noopener">Buy with PayPal or card</a></p>
+    <p>A person sends your licence code to your PayPal email, normally within one day. Refunds for 14 days: write to <a href="mailto:letruong.troy@gmail.com">letruong.troy@gmail.com</a>.</p>
+    <form id="licform"><label for="lic">Have a licence code? <input id="lic" autocomplete="off" spellcheck="false"></label> <button>Unlock</button></form>
+    <p id="licstate" role="status"></p>
+    <h2>Questions</h2>
+    <h3>Are my invoices uploaded?</h3>
+    <p>No. The file is read inside this page, and the page is set to block network requests from its code.</p>
+    <h3>How does it find each invoice?</h3>
+    <p>It first looks for the page counts that a combined Xero export stores in the file. If they are missing, it reads the invoice number printed on each page. This is a new tool, tested on made-up invoices in several layouts, so please check the list with your own template.</p>
+    <h3>My template uses a different label. What now?</h3>
+    <p>Type how your numbers start, for example INV-, in the box above. If that fails, email me which label you use.</p>
+    <h3>Does it work with scans?</h3>
+    <p>Not for naming. Scanned pages have no readable text, so you would name those files yourself.</p>
+    <p><a href="guide.html">Guide: ways to get separate invoice PDFs out of Xero</a></p>
+  </article>
+  <footer>Made by Troy Le in Vietnam. Not affiliated with or endorsed by Xero. Xero is a trademark of Xero Limited.</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
